@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="ASTRA secure real-time messaging platform with protected conversations and an OSI security architecture view.">
   <title>ASTRA - Secure Real-Time Messaging</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('astra-theme');
+        document.documentElement.setAttribute('data-theme', saved || 'porcelain');
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'porcelain');
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/editorial.css') }}">
   <script>window.ASTRA_CONFIG = { apiBase: "{{ config.get('ASTRA_API_BASE', '') if config else '' }}" };</script>
@@ -45,7 +55,7 @@
           <header class="product-topbar"><div class="product-brand"><span class="brand-mark">✦</span><strong>ASTRA</strong></div><span class="product-route">PRIVATE NETWORK / 07</span><span class="product-status"><i></i> SECURE</span></header>
           <div class="product-layout">
             <aside class="product-sidebar"><div class="product-search">⌕ <span>Search conversations</span></div><div class="product-label">CONVERSATIONS <span>03</span></div><div class="product-person selected"><b class="product-avatar avatar-blue">R</b><span><strong>Rhea Morgan</strong><small>That works for me.</small></span><time>10:43</time></div><div class="product-person"><b class="product-avatar avatar-lilac">J</b><span><strong>Jon Bell</strong><small>Packet received</small></span><time>09:18</time></div><div class="product-person"><b class="product-avatar avatar-white">M</b><span><strong>Mina Park</strong><small>New connection</small></span><time>Mon</time></div></aside>
-            <section class="product-chat"><header class="chat-preview-head"><b class="product-avatar avatar-blue">R</b><span><strong>Rhea Morgan</strong><small>Active now · protected conversation</small></span><button aria-label="Conversation details">•••</button></header><div class="chat-preview-body"><p class="chat-date">TODAY / 10:42</p><div class="preview-message received">The architecture is visible now.<time>10:42</time></div><div class="preview-message sent">Good. Trust should never be a black box.<time>10:43</time></div><div class="preview-message received">Exactly. Send the next packet.</div></div><div class="preview-composer"><span>Write a secure message...</span><b>↑</b></div></section>
+            <section class="product-chat"><header class="chat-preview-head"><b class="product-avatar avatar-blue">R</b><span><strong>Rhea Morgan</strong><small>Active now · protected conversation</small></span><span class="preview-more-indicator" aria-hidden="true">•••</span></header><div class="chat-preview-body"><p class="chat-date">TODAY / 10:42</p><div class="preview-message received">The architecture is visible now.<time>10:42</time></div><div class="preview-message sent">Good. Trust should never be a black box.<time>10:43</time></div><div class="preview-message received">Exactly. Send the next packet.</div></div><div class="preview-composer"><span>Write a secure message...</span><b>↑</b></div></section>
             <aside class="product-inspector"><div class="product-label">PACKET INSPECTOR</div><div class="inspector-state"><i></i><span>LIVE EVENT</span></div><strong>AES-GCM</strong><small>Encryption</small><strong>HMAC-SHA256</strong><small>Integrity</small><div class="inspector-path"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="product-label">OSI PATH / 07 LAYERS</div></aside>
           </div>
           <footer class="product-bottombar"><span>IDENTITY VERIFIED</span><span>ENCRYPTED IN TRANSIT</span><span>EVENTS OBSERVABLE</span></footer>
