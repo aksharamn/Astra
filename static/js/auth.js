@@ -8,4 +8,4 @@ export function initAuth(onSuccess){
  api.me().then(result=>{setState({user:result.user||result});onSuccess();}).catch(()=>{});
  api.health().then(()=>qs('#api-status-text').textContent='API online').catch(()=>qs('#api-status-text').textContent='API unavailable · offline preview');
 }
-export function logout(){api.logout().catch(()=>{});setState({user:null});}
+export async function logout(){await api.logout();setState({user:null,activeConversation:null,messages:[]});}
