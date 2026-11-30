@@ -3,7 +3,7 @@ import {state,setState,on} from './state.js';
 import {initAuth,logout} from './auth.js';
 import {loadProfile,renderProfile} from './profiles.js';
 import {loadContacts,renderContacts,sendRequest} from './contacts.js';
-import {loadConversations,openConversation,initMessaging,renderMessages,renderConversations} from './messaging.js';
+import {loadConversations,openConversation,initMessaging,renderMessages,renderConversations,refreshActiveConversation,closeActiveConversation} from './messaging.js';
 import {connectSocket} from './websocket.js';
 import {packetView,tamperDemo,runTamper} from './encryption.js';
 import {osiView} from './osi.js';
@@ -78,8 +78,16 @@ async function boot(){
   await Promise.all([loadContacts(),loadConversations()]);
   renderContacts(openConversation);
   renderConversations(openConversation);
+  const savedConversation=localStorage.getItem('astra-active-conversation');
+  if(savedConversation){const match=(state.conversations||[]).find(c=>String(c.id||c.conversation_id)===savedConversation);if(match)await openConversation(match);else localStorage.removeItem('astra-active-conversation');}
   initPresentation();
   document.querySelector('#mobile-menu').onclick=()=>document.querySelector('.sidebar').classList.toggle('open');
+  document.querySelector('#home-button').onclick=()=>{show('#app-shell',false);show('#auth-screen',true);window.scrollTo({top:0,behavior:'smooth'});};
+  document.querySelectorAll('a[href="#access"]').forEach(link=>link.addEventListener('click',e=>{if(state.user){e.preventDefault();show('#auth-screen',false);show('#app-shell',true);}}));
+  const moreButton=$('#chat-more'),moreMenu=$('#chat-actions-menu');
+  moreButton.onclick=()=>{const opening=moreMenu.classList.contains('hidden');moreMenu.classList.toggle('hidden',!opening);moreButton.setAttribute('aria-expanded',String(opening));};
+  moreMenu.querySelectorAll('[data-chat-action]').forEach(button=>button.onclick=async()=>{moreMenu.classList.add('hidden');moreButton.setAttribute('aria-expanded','false');const action=button.dataset.chatAction;if(action==='refresh')await refreshActiveConversation();if(action==='inspect')openInspector('packet');if(action==='close')closeActiveConversation();});
+  document.addEventListener('click',e=>{if(!e.target.closest('.chat-more-wrap')){moreMenu.classList.add('hidden');moreButton.setAttribute('aria-expanded','false');}});
   document.querySelector('#import-theme').onchange=async e=>{
     const file=e.target.files[0];
     if(!file)return;
@@ -91,7 +99,7 @@ async function boot(){
     show('#chat-list',b.dataset.tab==='chats');
     show('#contact-list',b.dataset.tab==='contacts');
   });
-  document.querySelector('#logout-button').onclick=()=>{logout();show('#app-shell',false);show('#auth-screen',true);window.scrollTo({top:0,behavior:'smooth'});};
+  document.querySelector('#logout-button').onclick=()=>{logout();localStorage.removeItem('astra-active-conversation');show('#app-shell',false);show('#auth-screen',true);window.scrollTo({top:0,behavior:'smooth'});};
   document.querySelector('#add-contact').onclick=()=>$('#contact-dialog').showModal();
   document.querySelector('#contact-dialog .dialog-close').onclick=()=>$('#contact-dialog').close();
   document.querySelector('#contact-form').onsubmit=async e=>{
