@@ -1,6 +1,21 @@
 import {state,setState} from './state.js';
 
 const presets = {
+  porcelain: {
+    bg: '#f5f0e7',
+    bgDeep: '#e9e1d5',
+    surface: 'rgba(255, 252, 247, 0.94)',
+    surfaceAlt: '#eee6da',
+    surfaceElevated: '#fffdf9',
+    accent: '#70263d',
+    accentStrong: '#4b192b',
+    accentGlow: 'rgba(112, 38, 61, 0.14)',
+    borderGlass: 'rgba(112, 38, 61, 0.13)',
+    borderGlow: 'rgba(112, 38, 61, 0.2)',
+    aurora1: 'rgba(180, 124, 120, 0.11)',
+    aurora2: 'rgba(185, 156, 118, 0.1)',
+    aurora3: 'rgba(112, 38, 61, 0.035)'
+  },
   midnight: {
     bg: '#040711',
     bgDeep: '#020409',
@@ -70,7 +85,7 @@ const presets = {
 };
 
 export function applyTheme(name, custom) {
-  const t = custom || presets[name] || presets.midnight;
+  const t = custom || presets[name] || presets.porcelain;
   const root = document.documentElement;
   root.style.setProperty('--bg', t.bg || '#040711');
   root.style.setProperty('--bg-deep', t.bgDeep || t.bg || '#020409');
@@ -93,7 +108,7 @@ export function applyTheme(name, custom) {
 export function initThemes() {
   const select = document.querySelector('#theme-select');
   if (select) {
-    select.value = state.theme || 'midnight';
+    select.value = state.theme || 'porcelain';
     select.onchange = () => applyTheme(select.value);
   }
   const accentColor = document.querySelector('#accent-color');
@@ -109,7 +124,16 @@ export function initThemes() {
     motionToggle.checked = localStorage.getItem('astra-reduce-motion') === '1';
     document.body.classList.toggle('reduce-motion', motionToggle.checked);
   }
-  applyTheme(state.theme || 'midnight');
+  const migrationKey = 'astra-editorial-theme-v1';
+  if (!localStorage.getItem(migrationKey)) {
+    const savedTheme = localStorage.getItem('astra-theme');
+    if (!savedTheme || savedTheme === 'midnight') {
+      localStorage.setItem('astra-theme', 'porcelain');
+      setState({theme: 'porcelain'});
+    }
+    localStorage.setItem(migrationKey, '1');
+  }
+  applyTheme(state.theme || 'porcelain');
 }
 
 export function exportTheme() {
