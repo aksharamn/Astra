@@ -78,7 +78,6 @@ async function boot(){
   await Promise.all([loadContacts(),loadConversations()]);
   renderContacts(openConversation);
   renderConversations(openConversation);
-  initThemes();
   initPresentation();
   document.querySelector('#mobile-menu').onclick=()=>document.querySelector('.sidebar').classList.toggle('open');
   document.querySelector('#import-theme').onchange=async e=>{
@@ -119,6 +118,7 @@ function openInspector(tab){
 }
 
 initLandingExperience();
+initThemes(); // Apply the selected theme before the landing page is rendered.
 initAuth(boot);
 on('statechange',e=>{
   if(e.detail.contacts)renderContacts(openConversation);
