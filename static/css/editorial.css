@@ -964,3 +964,82 @@ html[data-theme="porcelain"] .person-row.active {
   html[data-theme="porcelain"] .chat-title h2 { font-size: 17px; }
   html[data-theme="porcelain"] .home-button { width: 34px; height: 34px; flex-basis: 34px; }
 }
+
+
+/* Landing-page layering and legibility correction */
+html[data-theme="porcelain"] .landing-page {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  z-index: 1;
+}
+html[data-theme="porcelain"] .landing-page::before,
+html[data-theme="porcelain"] .landing-page::after {
+  z-index: 0;
+  pointer-events: none;
+}
+html[data-theme="porcelain"] .landing-page > * {
+  position: relative;
+  z-index: 1;
+}
+html[data-theme="porcelain"] .landing-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  align-items: center;
+  column-gap: clamp(42px,6vw,100px);
+}
+html[data-theme="porcelain"] .hero-copy {
+  position: relative;
+  z-index: 3;
+  min-width: 0;
+  max-width: 610px;
+}
+html[data-theme="porcelain"] .hero-copy h1 {
+  max-width: 10.5ch;
+  overflow-wrap: normal;
+  word-break: normal;
+  text-wrap: balance;
+}
+html[data-theme="porcelain"] .hero-description,
+html[data-theme="porcelain"] .hero-actions,
+html[data-theme="porcelain"] .hero-proof {
+  position: relative;
+  z-index: 3;
+}
+html[data-theme="porcelain"] .hero-product {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+html[data-theme="porcelain"] .hero-glow {
+  pointer-events: none;
+  z-index: 0;
+}
+html[data-theme="porcelain"] .product-window {
+  position: relative;
+  z-index: 1;
+}
+html[data-theme="porcelain"] .hero-float-note {
+  z-index: 2;
+  pointer-events: none;
+}
+html[data-theme="porcelain"] .preview-more-indicator {
+  color: #9b8585;
+  font: 10px var(--font-mono);
+  letter-spacing: .18em;
+  opacity: .75;
+}
+@media (max-width: 900px) {
+  html[data-theme="porcelain"] .landing-hero {
+    grid-template-columns: minmax(0,1fr);
+  }
+  html[data-theme="porcelain"] .hero-copy { max-width: 680px; }
+  html[data-theme="porcelain"] .hero-copy h1 { max-width: 12ch; }
+}
+@media (max-width: 620px) {
+  html[data-theme="porcelain"] .hero-copy h1 {
+    max-width: 11ch;
+    font-size: clamp(44px,12vw,64px);
+  }
+}
