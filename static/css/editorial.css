@@ -515,3 +515,339 @@ html[data-theme="porcelain"] a:focus-visible {
     animation: none !important;
   }
 }
+
+
+/* ==========================================================================
+   LANDING PAGE — ORGANIC MOTION / EDITORIAL FUTURISM
+   Decorative motion is CSS-only, non-interactive, and respects reduced motion.
+   ========================================================================== */
+html[data-theme="porcelain"] .landing-page {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 78% 8%, rgba(180,124,120,.13), transparent 32rem),
+    radial-gradient(ellipse at 8% 38%, rgba(185,156,118,.12), transparent 34rem),
+    linear-gradient(145deg,#faf6ee 0%,#f0e8dc 52%,#f8f3ea 100%);
+}
+html[data-theme="porcelain"] .landing-page::before,
+html[data-theme="porcelain"] .landing-page::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 58% 42% 67% 33% / 43% 58% 42% 57%;
+  filter: blur(2px);
+  will-change: transform, border-radius;
+}
+html[data-theme="porcelain"] .landing-page::before {
+  width: min(58vw, 760px);
+  height: min(58vw, 760px);
+  min-width: 390px;
+  min-height: 390px;
+  top: 3rem;
+  right: -15rem;
+  opacity: .62;
+  background:
+    radial-gradient(ellipse at 35% 34%, rgba(255,255,255,.76), transparent 34%),
+    radial-gradient(ellipse at 62% 58%, rgba(180,124,120,.28), transparent 48%),
+    radial-gradient(ellipse at 38% 72%, rgba(112,38,61,.13), transparent 55%);
+  animation: astra-fluid-drift 23s ease-in-out infinite alternate;
+}
+html[data-theme="porcelain"] .landing-page::after {
+  width: min(46vw, 610px);
+  height: min(46vw, 610px);
+  min-width: 320px;
+  min-height: 320px;
+  top: 42rem;
+  left: -19rem;
+  opacity: .48;
+  background:
+    radial-gradient(ellipse at 55% 38%, rgba(255,255,255,.86), transparent 34%),
+    radial-gradient(ellipse at 48% 60%, rgba(185,156,118,.27), transparent 58%),
+    radial-gradient(ellipse at 70% 70%, rgba(112,38,61,.11), transparent 55%);
+  animation: astra-fluid-drift-reverse 29s ease-in-out infinite alternate;
+}
+@keyframes astra-fluid-drift {
+  0% { transform: translate3d(0,0,0) rotate(-8deg) scale(.96); border-radius:58% 42% 67% 33% / 43% 58% 42% 57%; }
+  50% { transform: translate3d(-5vw,5rem,0) rotate(8deg) scale(1.06); border-radius:42% 58% 38% 62% / 58% 38% 62% 42%; }
+  100% { transform: translate3d(-2vw,10rem,0) rotate(17deg) scale(.98); border-radius:67% 33% 54% 46% / 38% 62% 35% 65%; }
+}
+@keyframes astra-fluid-drift-reverse {
+  0% { transform: translate3d(0,0,0) rotate(12deg) scale(1); border-radius:42% 58% 38% 62% / 58% 38% 62% 42%; }
+  50% { transform: translate3d(6vw,-4rem,0) rotate(-9deg) scale(1.08); border-radius:63% 37% 55% 45% / 37% 61% 39% 63%; }
+  100% { transform: translate3d(3vw,7rem,0) rotate(-18deg) scale(.94); border-radius:35% 65% 62% 38% / 64% 36% 58% 42%; }
+}
+html[data-theme="porcelain"] .landing-nav,
+html[data-theme="porcelain"] .landing-hero,
+html[data-theme="porcelain"] .landing-section,
+html[data-theme="porcelain"] .landing-footer {
+  position: relative;
+  z-index: 1;
+}
+html[data-theme="porcelain"] .landing-nav {
+  min-height: 88px;
+  border-bottom: 1px solid rgba(75,25,43,.12);
+  backdrop-filter: blur(12px);
+}
+html[data-theme="porcelain"] .landing-logo {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .23em;
+}
+html[data-theme="porcelain"] .landing-links {
+  gap: clamp(18px,3vw,42px);
+  font-size: 11px;
+  letter-spacing: .08em;
+}
+html[data-theme="porcelain"] .landing-links a {
+  position: relative;
+  transition: color .25s ease;
+}
+html[data-theme="porcelain"] .landing-links a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 100%; bottom: -8px;
+  height: 1px;
+  background: var(--accent);
+  transition: right .3s cubic-bezier(.2,.75,.25,1);
+}
+html[data-theme="porcelain"] .landing-links a:hover { color: var(--accent); }
+html[data-theme="porcelain"] .landing-links a:hover::after { right: 0; }
+html[data-theme="porcelain"] .landing-access {
+  padding: 12px 18px;
+  border-radius: 999px;
+  letter-spacing: .04em;
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+html[data-theme="porcelain"] .landing-access:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 24px rgba(112,38,61,.1);
+}
+html[data-theme="porcelain"] .landing-hero {
+  min-height: min(790px, calc(100vh - 88px));
+  padding-top: clamp(72px,10vh,132px);
+  padding-bottom: clamp(84px,11vh,140px);
+  align-items: center;
+  gap: clamp(36px,6vw,100px);
+}
+html[data-theme="porcelain"] .hero-copy { max-width: 610px; }
+html[data-theme="porcelain"] .eyebrow {
+  color: #946c68;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .2em;
+}
+html[data-theme="porcelain"] .hero-copy h1 {
+  font-size: clamp(54px,6.6vw,94px);
+  line-height: .99;
+  letter-spacing: -.065em;
+  margin: 22px 0 26px;
+}
+html[data-theme="porcelain"] .hero-copy h1 span {
+  display: inline-block;
+  padding-bottom: .08em;
+  background: linear-gradient(105deg,#70263d 8%,#a35e67 54%,#b99c76 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-theme="porcelain"] .hero-description {
+  max-width: 460px;
+  font-size: 14px;
+  line-height: 1.95;
+}
+html[data-theme="porcelain"] .hero-actions { gap: 28px; margin-top: 34px; }
+html[data-theme="porcelain"] .hero-primary {
+  border-radius: 999px;
+  padding: 15px 23px;
+  box-shadow: 0 12px 28px rgba(112,38,61,.18);
+  transition: transform .28s ease, box-shadow .28s ease;
+}
+html[data-theme="porcelain"] .hero-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 17px 34px rgba(112,38,61,.23);
+}
+html[data-theme="porcelain"] .hero-proof {
+  gap: 24px;
+  margin-top: 34px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: .08em;
+}
+html[data-theme="porcelain"] .hero-proof i {
+  background: #789078;
+  box-shadow: 0 0 0 4px rgba(120,144,120,.12);
+}
+html[data-theme="porcelain"] .hero-product {
+  perspective: 1400px;
+  isolation: isolate;
+}
+html[data-theme="porcelain"] .hero-glow {
+  position: absolute;
+  inset: 8% -8% -8% 2%;
+  z-index: -1;
+  border-radius: 48% 52% 42% 58% / 56% 38% 62% 44%;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(180,124,120,.28), transparent 62%),
+    radial-gradient(ellipse at 70% 65%, rgba(185,156,118,.25), transparent 60%);
+  filter: blur(22px);
+  animation: astra-glow-breathe 9s ease-in-out infinite alternate;
+}
+@keyframes astra-glow-breathe {
+  from { transform: scale(.92) rotate(-8deg); opacity: .62; }
+  to { transform: scale(1.1) rotate(9deg); opacity: 1; }
+}
+html[data-theme="porcelain"] .product-window {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(75,25,43,.16);
+  border-radius: 17px;
+  background: rgba(255,252,247,.86);
+  box-shadow: 0 35px 90px rgba(75,25,43,.16), 0 5px 18px rgba(75,25,43,.06);
+  transform: rotateY(-7deg) rotateX(2deg);
+  transition: transform .65s cubic-bezier(.2,.75,.25,1), box-shadow .65s ease;
+  animation: astra-window-hover 8s ease-in-out infinite;
+}
+html[data-theme="porcelain"] .hero-product:hover .product-window {
+  transform: rotateY(-2deg) rotateX(0) translateY(-7px);
+  box-shadow: 0 44px 100px rgba(75,25,43,.2), 0 5px 18px rgba(75,25,43,.06);
+  animation-play-state: paused;
+}
+@keyframes astra-window-hover {
+  0%,100% { translate: 0 0; }
+  50% { translate: 0 -11px; }
+}
+html[data-theme="porcelain"] .product-topbar,
+html[data-theme="porcelain"] .product-bottombar {
+  color: #79676a;
+  background: rgba(241,234,224,.9);
+  border-color: rgba(75,25,43,.1);
+}
+html[data-theme="porcelain"] .product-route,
+html[data-theme="porcelain"] .product-status,
+html[data-theme="porcelain"] .product-label,
+html[data-theme="porcelain"] .product-bottombar {
+  font-family: var(--font-mono);
+  letter-spacing: .09em;
+  font-size: 8px;
+}
+html[data-theme="porcelain"] .product-layout { background: #f8f4ec; }
+html[data-theme="porcelain"] .product-sidebar,
+html[data-theme="porcelain"] .product-inspector {
+  color: #68575b;
+  background: #f0e9de;
+  border-color: rgba(75,25,43,.1);
+}
+html[data-theme="porcelain"] .product-person.selected { background: rgba(112,38,61,.08); }
+html[data-theme="porcelain"] .product-person strong,
+html[data-theme="porcelain"] .chat-preview-head strong { color: #382a30; }
+html[data-theme="porcelain"] .product-person small,
+html[data-theme="porcelain"] .chat-preview-head small { color: #8b7778; }
+html[data-theme="porcelain"] .product-chat { background: #fbf8f1; }
+html[data-theme="porcelain"] .preview-message.received { background: #eee6da; color: #49383d; }
+html[data-theme="porcelain"] .preview-message.sent { background: #70263d; color: #fffaf4; }
+html[data-theme="porcelain"] .preview-composer { background: #fffdf9; border-color: rgba(75,25,43,.13); }
+html[data-theme="porcelain"] .hero-float-note {
+  color: #866d6b;
+  font-family: var(--font-mono);
+  letter-spacing: .14em;
+  font-size: 8px;
+  animation: astra-note-float 6s ease-in-out infinite;
+}
+html[data-theme="porcelain"] .note-top { animation-delay: -2s; }
+html[data-theme="porcelain"] .note-bottom { animation-delay: -4s; }
+@keyframes astra-note-float {
+  0%,100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-13px) rotate(2deg); }
+}
+html[data-theme="porcelain"] .landing-section {
+  padding-top: clamp(90px,12vw,160px);
+  padding-bottom: clamp(90px,12vw,160px);
+}
+html[data-theme="porcelain"] .section-heading {
+  padding-bottom: 18px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: .16em;
+}
+html[data-theme="porcelain"] .about-layout h2,
+html[data-theme="porcelain"] .security-layout h2,
+html[data-theme="porcelain"] .interface-copy h2,
+html[data-theme="porcelain"] .access-copy h2 {
+  font-size: clamp(48px,6vw,78px);
+  line-height: 1.02;
+}
+html[data-theme="porcelain"] .about-copy,
+html[data-theme="porcelain"] .security-layout > div > p {
+  font-size: 13px;
+  line-height: 2;
+}
+html[data-theme="porcelain"] .security-stack > div {
+  padding: 22px 0;
+  transition: padding-left .3s ease, border-color .3s ease;
+}
+html[data-theme="porcelain"] .security-stack > div:hover {
+  padding-left: 12px;
+  border-color: rgba(112,38,61,.42);
+}
+html[data-theme="porcelain"] .interface-showcase {
+  padding: clamp(12px,3vw,30px);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 80% 0%,rgba(180,124,120,.16),transparent 42%),
+    linear-gradient(145deg,#f0e8dc,#e9e0d4);
+}
+html[data-theme="porcelain"] .showcase-window {
+  overflow: hidden;
+  border-radius: 13px;
+  transform: translateY(0);
+  transition: transform .5s ease, box-shadow .5s ease;
+}
+html[data-theme="porcelain"] .interface-showcase:hover .showcase-window {
+  transform: translateY(-5px);
+  box-shadow: 0 32px 70px rgba(75,25,43,.13);
+}
+html[data-theme="porcelain"] .access-section {
+  align-items: center;
+  gap: clamp(40px,8vw,130px);
+}
+html[data-theme="porcelain"] .auth-panel {
+  border-radius: 18px;
+  box-shadow: 0 28px 75px rgba(75,25,43,.11), inset 0 1px rgba(255,255,255,.8);
+}
+html[data-theme="porcelain"] .landing-footer {
+  border-top: 1px solid var(--line);
+  padding-top: 30px;
+  padding-bottom: 38px;
+}
+@media (max-width: 900px) {
+  html[data-theme="porcelain"] .landing-hero {
+    min-height: auto;
+    padding-top: 76px;
+    gap: 58px;
+  }
+  html[data-theme="porcelain"] .hero-copy h1 { font-size: clamp(52px,10vw,78px); }
+  html[data-theme="porcelain"] .product-window { transform: none; animation: none; }
+  html[data-theme="porcelain"] .landing-page::before { right: -24rem; }
+}
+@media (max-width: 620px) {
+  html[data-theme="porcelain"] .landing-nav { min-height: 72px; }
+  html[data-theme="porcelain"] .landing-links { display: none; }
+  html[data-theme="porcelain"] .landing-hero { padding-top: 64px; padding-bottom: 82px; }
+  html[data-theme="porcelain"] .hero-copy h1 { font-size: clamp(48px,13vw,68px); }
+  html[data-theme="porcelain"] .hero-proof { flex-wrap: wrap; }
+  html[data-theme="porcelain"] .hero-float-note { display: none; }
+  html[data-theme="porcelain"] .landing-section { padding-top: 76px; padding-bottom: 76px; }
+  html[data-theme="porcelain"] .landing-footer { gap: 18px; flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="porcelain"] .landing-page::before,
+  html[data-theme="porcelain"] .landing-page::after,
+  html[data-theme="porcelain"] .hero-glow,
+  html[data-theme="porcelain"] .product-window,
+  html[data-theme="porcelain"] .hero-float-note {
+    animation: none !important;
+    transition: none !important;
+  }
+}
