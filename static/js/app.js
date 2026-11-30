@@ -99,7 +99,21 @@ async function boot(){
     show('#chat-list',b.dataset.tab==='chats');
     show('#contact-list',b.dataset.tab==='contacts');
   });
-  document.querySelector('#logout-button').onclick=()=>{logout();localStorage.removeItem('astra-active-conversation');show('#app-shell',false);show('#auth-screen',true);window.scrollTo({top:0,behavior:'smooth'});};
+  document.querySelector('#logout-button').onclick=async event=>{
+    event.preventDefault();
+    const button=event.currentTarget;
+    button.disabled=true;
+    try{
+      await logout();
+      localStorage.removeItem('astra-active-conversation');
+      show('#app-shell',false);
+      show('#auth-screen',true);
+      document.querySelector('#auth-error').textContent='';
+      window.scrollTo({top:0,behavior:'smooth'});
+    }catch(error){
+      showToast('Could not sign out: '+error.message);
+    }finally{button.disabled=false;}
+  };
   document.querySelector('#add-contact').onclick=()=>$('#contact-dialog').showModal();
   document.querySelector('#contact-dialog .dialog-close').onclick=()=>$('#contact-dialog').close();
   document.querySelector('#contact-form').onsubmit=async e=>{
